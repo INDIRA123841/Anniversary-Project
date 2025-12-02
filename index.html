@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anniversary Gift</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bebas+Neue&family=Nabla&display=swap&family=Rubik+Wet+Paint&display=swap" rel="stylesheet">
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        body{
+            background-color: #fba5cd;
+        }
+        .container{
+            height: 100vh;
+            width: 100%;
+            font-family: "Rubik Wet Paint", system-ui;
+            font-weight: 400;
+            font-style: normal;
+        
+        }
+        .book{
+            width:90%;
+            max-width: 600px;
+            height: 600px;
+            perspective: 2000px;
+            border-left: 30px solid rgb(66, 8, 8);
+            margin: 5rem auto;
+            
+           
+        }
+        .page{
+            width: 100%;
+            height: 100%;
+            background-color: #fff;
+            position: absolute;
+            transform-origin: left;
+            transition: transform 1s ease;
+            border-bottom-right-radius: 50px;
+            border-top-right-radius: 50px;
+            box-shadow: 10px 10px 20px rgb(72, 1, 25);
+            border-left:8px dashed rgb(2, 2, 35);
+            padding: 10px 30px;
+
+
+        }
+        #pg1{
+            z-index: 7;
+            background-color: rgb(230, 86, 110);
+        }
+        #pg1 img{
+            width: 50%;
+            margin-top: 60px;
+        }
+        #pg2{
+            z-index: 6;
+        }
+        #pg3{
+            z-index: 5;
+        }
+        #pg4{
+            z-index:4;
+        }
+        #pg5{
+            z-index: 3;
+        }
+        #pg6{
+            z-index: 2;
+        }
+        #pg6 p{
+            margin: 50px 20px;
+            color: indigo;
+            line-height:1.6rem; 
+            font-style: oblique;
+        
+        }
+        #pg7{
+            z-index: 1;
+        }
+        #pg7 p{
+            position:absolute;
+            top: 30%;
+            left: 10%;
+            font-size: 4em;
+            color: rgb(226, 21, 55);
+            text-shadow: 3px -5px 3px #220202;
+        }
+        .title{
+            font-size:3rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-shadow: 2px 3px 2px black;
+            margin-top: 50px;
+            font-family: "Nabla", system-ui;
+            font-optical-sizing: auto;
+            font-weight: 700;
+            font-style: normal;
+        }
+        .content{
+            padding: 20px 40px;
+            
+            
+        }
+        .page img{
+            width:80%;
+            display: block;
+            margin: 10px auto;
+           
+        }
+    
+        .content .day{
+            text-align: center;
+            color: rgb(222, 222, 228);
+            text-shadow: 2px -4px 4px #220202;
+            font-size: 2rem;
+            letter-spacing: 2px;
+            margin-top: 30px;
+        
+        }
+        .content .memories{
+            color: rgb(12, 154, 12);
+            margin: 20px 0;
+            text-shadow: 2px 3px 2px lightcoral;
+            font-weight: bold;
+        }
+        .content p{
+            font-size: 1.5rem;
+            color: rgb(21, 20, 20);
+            font-family:monospace;
+            font-weight: 400;
+            font-style: normal;
+            text-align: center;
+            text-shadow: 0 0 4px red;
+            letter-spacing: 1px;
+
+        }
+        .page.flipped{
+            transform: rotateY(-180deg);
+        }
+        .image img{
+            position: absolute;
+            width:50%;
+            left: 25%;
+            top: 25%;
+            height: 50%;
+            border-radius: 8px;
+            border: 10px solid rgb(161, 7, 48);
+            animation: fadeIn 20s forwards;
+            transition: 0.6s;
+            
+        }
+        @keyframes fadeIn{
+            from{
+                opacity: 0;
+                transform: scale(0.7);
+               
+            }
+            to{
+                transform: scale(1.09);
+                opacity: 1;
+                
+            }
+        }
+        .image img:nth-child(2){
+            animation-delay: 3s;
+        }
+        .image img:nth-child(3){
+            animation-delay: 6s;
+        }
+    
+        .btn{
+            position: absolute;
+            bottom: 20px;
+            right: 50px;
+            background-color: #c3a7b1;
+            padding: 10px 20px;
+            color: rgb(0, 0, 56);
+            text-align:center ;
+            text-shadow:2px 2px 3px rgb(235, 197, 126);
+            font-weight: 700;
+            font-family: "Bebas Neue", sans-serif;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        .btn:active{
+            background-color: rgb(116, 4, 90);
+            transition: 0.6s;
+            transform: scale(1.02);
+            color: #fff;
+        }
+        @media (max-width:480px){
+            body{
+                overflow: hidden;
+            }
+            .book{
+                height: 55vh;
+                border-left: 10px solid brown;
+                margin-top: 100px;
+            }
+            .title{
+                font-size: 1.3rem;
+            }
+            .page img{
+                width: 100%;
+            }
+            .btn{
+                padding: 5px 10px;
+                background-color: #fff;
+            }
+            .content{
+                padding: 0 10px;
+            }
+            .content .day{
+                font-size: 4vw;
+                color: rgb(240, 139, 155);
+            }
+            .content .memories{
+                font-size: 4vw;
+                color: rgb(219, 61, 61);
+                margin-bottom: 40px;
+                margin-left: 0px;
+                text-shadow: 2px 1px 2px lightgoldenrodyellow;
+            }
+            .content p{
+                font-size: 3vw;
+                margin-top: 50px;
+
+            }
+            #pg6 p{
+                font-size: 4vw;
+                line-height:5vw;
+            }
+            .image img{
+               left:10%;
+               width: 80%;
+            }
+            #pg7 p{
+                font-size: 7vw;
+                left:10%;
+                top: 40%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="book">
+            <div class="page" id="pg1">
+                <h1 class="title">💖Our Love Story💘</h1>
+                <img src="images/heart.png" alt="heart">
+                <div class="btn" onclick="flip(1)">NEXT</div>
+            </div>
+            <div class="page" id="pg2">
+                <div class="content">
+                   <h2 class="day">THE DAY WE MET</h2>
+                   <img src="images/img-1.png" alt="image-1">
+                   <p>I still remember the day where we met.It was the beginning of something magical.</p>
+                    <div class="btn" onclick="flip(2)">NEXT</div>
+                </div>
+                
+            </div>
+            <div class="page" id="pg3">
+                <div class="content">
+                    <h2 class="memories">Creating sweet memories with you.</h2>
+                    <div class="image">
+                        <img src="https://img.freepik.com/premium-photo/boy-girl-sit-windowsill-hold-red-hearts-cartoon-couple-love-valentines-day-romantic_1303267-5213.jpg" alt="">
+                    </div>
+                    
+                    <div class="btn" onclick="flip(3)">NEXT</div>
+                </div>
+            </div>
+            <div class="page" id="pg4">
+                <div class="content">
+                    <div class="image">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRM2E2d3GQuj_7vzZwWRw3VRYQK7W5bSPztxnzc5LuT8hCME4GngwP363IowjGtksmyfwc&usqp=CAU" alt="" >
+                    </div>
+                    
+                    <div class="btn" onclick="flip(4)">NEXT</div>
+                </div>
+            </div>
+             <div class="page" id="pg5">
+                <div class="content">
+                    <div class="image">
+                        <img src="https://i.pinimg.com/1200x/3b/81/03/3b810352bcb3fd03aa853a618dd3739a.jpg" alt="">
+                    </div>
+                
+                    <div class="btn" onclick="flip(5)">NEXT</div>
+                </div>
+            </div>
+            
+
+            <div class="page" id="pg6">
+                <div class="content">
+                    <p>Being with you has made my world brighter, funnier, and so much sweeter🩷🫶. You're my favorite person to laugh with, dream with and get lost in life with. 
+                        <br/>
+                        <br/>
+                        <strong>HAPPY ANNIVERSARY,MY LOVE💝💗- THANKS FOR MAKING EVERY DAY FEEL LIKE AN ADVENTURE WRAPPED IN WARMTH.</strong>
+                        <div class="btn" onclick="flip(6)">NEXT</div>
+                    </p>
+                </div>
+            </div>
+            <div class="page" id="pg7">
+                <img src="images/heart-decorative.png" alt="img-3" style="width:100%; height: 100%; margin-top: 0;">
+                <p>HAPPY <br/> ANNIVERSARY 💖</p>
+                    
+            </div>
+
+            </div>
+    </div>
+    <audio src="ReelAudio-73895.mp3" id="music" autoplay loop ></audio>
+    <script>
+        function flip(pageNumber){
+            document.getElementById("pg" + pageNumber).classList.add("flipped");
+            console.log("work");
+        }
+        const music = document.getElementById("music").play();
+        
+    </script>
+</body>
+</html>
